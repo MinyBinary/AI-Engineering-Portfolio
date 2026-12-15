@@ -1,0 +1,3 @@
+model_id,status,clips_succeeded,clips_requested,corpus_wer,corpus_cer,exact_match_accuracy,short_answer_accuracy,number_utterance_accuracy,math_expression_accuracy,model_load_seconds,audio_seconds,inference_seconds,rtf,inference_cpu_seconds,peak_rss_mib
+gigaam_v4_rnnt,ok,12,12,0.06930693069306931,0.03194888178913738,0.6666666666666666,,0.25,,3.9968686001375318,67.38,4.738034499809146,0.07031811368075314,27.703125,1653.223
+faster_whisper_small_int8,ok,12,12,0.0891089108910891,0.011182108626198083,0.5833333333333334,,0.75,,1.4423957001417875,67.38,30.108410900924355,0.4468449228394829,176.78125,764.57
