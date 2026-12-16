@@ -59,6 +59,22 @@ def test_diagnostic_timeout_preserves_reason_and_output(tmp_path, monkeypatch):
 
 Это зафиксированные результаты исходных исследований, а не повторный прогон в портфолио. Study #002A дополнительно сверил SHA-256 28 исторических research-файлов до/после проверок.
 
+## Актуальные продуктовые этапы
+
+| Этап | Отдельный результат приемки |
+|---|---|
+| LAB01.3 VPS feasibility | 1,037 jobs, 0 технических отказов, 29/29 frozen gates; cleanup и restart подтверждены |
+| LAB02 initial | 148 passed, 4 deselected; browser acceptance успешна |
+| LAB02 Corrective | 158 passed, 4 deselected; 28 browser checks; reference привязан к input SHA-256 |
+| LAB03 regression | **173 passed, 4 deselected** |
+| LAB03 specification | OpenSpec strict valid; 14/14 implementation tasks |
+| LAB03 browser | 24 checks: free/catalog/custom, model repeat, import/export, failure/retry, cancel, mobile overflow и static replay |
+| LAB03 real ASR | 6 функциональных экспериментов: 3 режима × 2 модели на одном FLEURS input |
+
+Эти результаты относятся к разным версиям и не суммируются. Шесть LAB03-экспериментов не являются расширенным качественным benchmark. Browser microphone automation использует тестовое media device; физическое оборудование отдельно проверяет оператор.
+
+[LAB02 Corrective](../code-review/lab02-corrective.md) · [Cloud Compute Feasibility](../case-studies/cloud-compute-feasibility.md) · [KidSpeech Studio](../case-studies/kidspeech.md)
+
 ## Acceptance gate
 
 Минимальная последовательность перед интеграцией:

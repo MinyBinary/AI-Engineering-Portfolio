@@ -1,54 +1,112 @@
-# KidSpeech — Speech Engineering Lab
+# KidSpeech Studio — Interactive ASR Laboratory
 
-**Тип:** case-study synthesis. Источник: самостоятельный MyAudioProject до конфиденциального задания; использованы Study #001, #001A, #001B и #002A.
+**Тип:** case-study synthesis. Источники самостоятельного KidSpeech: Study #001–#002A, LAB01.3 `5d6f3a2`, LAB01.4 `6759a1c`, LAB02 `c7a17fa`, LAB02 Corrective `6fe60ca`, LAB03 `0399434`. Изображения — verbatim extracts из LAB03 без кадрирования и изменения показателей.
 
-## Инженерная задача
+## Развитие продукта
 
-Создать исследовательский контур для локальных речевых технологий образовательного робота: сопоставимый ASR baseline, воспроизводимые эксперименты и лабораторию с реальным локальным inference.
+1. **Research baseline:** единый WAV-интерфейс, GigaAM и faster-whisper, WER/CER/RTF, ресурсы и машинные результаты.
+2. **Audio Ingress:** WAV, MP3, M4A/AAC, FLAC, OGG/Opus и MP4; нормализация в моно `float32` 16 кГц и контроль ограничений.
+3. **Local Laboratory:** browser upload, playback, waveform, model cache, Cold/Warm, реальный локальный inference и JSON export.
+4. **Interactive ASR Studio:** микрофон, три режима работы, 80 заданий, prompt comparison, versioned experiment contract и повтор эксперимента.
 
 ## Архитектура
 
-- Python 3.12, изолированное окружение и точный lock-файл.
-- Единый audio ingress: WAV, MP3, M4A/AAC, FLAC, OGG/Opus и MP4; нормализация в моно `float32` 16 кГц.
-- Адаптеры GigaAM v4 RNN-T и faster-whisper small INT8.
-- Раздельные model load, preprocessing и inference measurements; WER, CER, exact match, RTF, CPU time и peak RSS.
-- Тонкий localhost backend на стандартном `HTTPServer` и статический HTML/CSS/JS frontend.
-- Model cache с Cold/Warm, независимыми ошибками моделей и JSON export.
-- Read-only Benchmarks/System поверх сохраненных research JSON.
-- Loopback-only HTTP, Content-Length и timeout limits, Host/Origin checks, fixed roots и защита от path traversal/перезаписи.
+```mermaid
+flowchart LR
+    B["Browser<br/>Web Audio API + MediaRecorder"] --> F["Interactive frontend<br/>free / catalog / custom"]
+    F -->|"microphone / upload / demo"| L["Local Python LabService<br/>ingress + model cache"]
+    L --> G["GigaAM v4 RNN-T"]
+    L --> W["faster-whisper small INT8"]
+    F -->|"user elapsed"| M["Measurements<br/>WER / CER / RTF / timing"]
+    L -->|"text + measurements"| M
+    M --> F
+    L --> X["Versioned experiment JSON<br/>input SHA-256 + activity + identity"]
+    X --> F
+    L -. "temporary cleanup" .-> T["Ephemeral runtime"]
+    X -. "curated saved results" .-> P["Static Public Replay"]
+```
 
-Inference стек опубликованного сравнения: PyTorch для GigaAM и CTranslate2 для faster-whisper. ONNX Runtime 1.23.2 закреплен в окружении как доступная зависимость; отдельный ONNX benchmark в использованных исследованиях не проводился.
+Локальный Python backend и две модели выполняют распознавание без сторонних ASR API. Browser отвечает за запись, playback, waveform, визуальное сравнение и user elapsed от нажатия до render. Static Public Replay использует сохраненные результаты отдельно от живого локального сценария.
 
-## Research-Driven Development
+## Реализованные возможности
 
-Study #001 зафиксировал данные FLEURS CC BY 4.0, revision, эталоны, SHA-256, конфигурацию, нормализацию текста и машинные результаты. Обе модели обработали 12/12 клипов. Результат интерпретируется как технический baseline, а не доказательство качества на детской речи.
+### Вход и взаимодействие
 
-[Benchmark](../research/benchmark-example/README.md) показывает разнонаправленные результаты: меньшие WER/RTF у GigaAM, меньшие CER/RSS и лучший exact match на небольшом числовом подмножестве у faster-whisper. Решением было сохранить обе модели для следующего целевого набора.
+- браузерная запись с микрофона через Web Audio API и MediaRecorder;
+- permission flow, start/stop, timer, live level, playback, cancel и повторная запись;
+- upload/drag-and-drop поддерживаемых аудиоформатов и существующая FLEURS demo;
+- повтор одного входа на другой модели с сохранением корректного reference;
+- временная обработка и cleanup при cancel/discard/pagehide/restart.
 
-## Spec-Driven Development
+### Три режима
 
-Study #001A добавил preflight через полный OpenSpec change. Study #001B определил universal ingress и ограничения входа. Study #002A зафиксировал требования Local/Public Lab, безопасность, browser acceptance и static public fallback.
+- **Свободная речь:** произвольная запись, upload или demo, выбор модели и достоверный WER/CER при наличии reference.
+- **Интерактивный диктант:** категория, сложность и задание, случайный/следующий/повторный выбор, ASR и визуальный diff.
+- **Собственный текст:** пользовательская фраза, совпадение с заданием и текстовые различия.
 
-[Полный OpenSpec example](../openspec/examples/study-001a/README.md) · [Corrective review](../code-review/corrective-case-study.md)
+Каталог содержит **80 оригинальных заданий в 8 категориях**: обычная речь, команды, числа/даты/время/суммы, математические выражения, скороговорки, фонетические сочетания, техническая терминология и похожие по звучанию слова. Для чисел и выражений предусмотрены `spoken_variants`.
 
-## Реальная лаборатория
+### Эксперимент и измерения
 
-Локальный UI поддерживает upload/drag-and-drop, playback, waveform из фактических samples, выбор одной или обеих моделей, optional reference, WER/CER, Cold/Warm и JSON export. Browser acceptance проверил navigation, ingress, playback, waveform, inference, сравнение, export, ошибки и responsive layout.
+- WER, CER, RTF и визуальное сопоставление нормализованных текстов;
+- раздельные model load, inference, load+inference и browser user elapsed;
+- versioned experiment contract с input SHA-256, activity, model/backend/Git identity;
+- sanitized export, import, повтор эксперимента после повторного предоставления входа и проверки hash;
+- явные succeeded/failed/cancelled состояния без фиктивных метрик.
 
-В финальном browser smoke повторный запуск каждой модели использовал cache: `model_load_count=1`, warm load 0 с. Отдельно измерялись model load и inference time. Публичный static replay использует разрешенную FLEURS-запись и сохраненные результаты с атрибуцией.
+[Корректность метрик и различие reference/задания](../research/asr-metrics.md)
 
-## Quality gates
+## Визуальная демонстрация LAB03
 
-Финальный Study #002A зафиксировал 97 regression tests, 4 heavy tests, strict OpenSpec validation и 9/9 финальных browser checks. Исторические research-файлы сверялись по SHA-256. Подробнее: [quality gates](../workflows/quality-gates.md).
+### Главный экран и микрофон
+
+![Главный экран KidSpeech Studio с тремя режимами и тремя источниками входа](../assets/kidspeech-studio/01-main-screen.png)
+
+Свободная речь, диктант и собственный текст; микрофон, upload и demo на одном основном экране.
+
+### Интерактивный диктант
+
+![Диктант: оригинальное задание, ASR-текст и визуальное сопоставление](../assets/kidspeech-studio/02-dictation.png)
+
+Задание и ASR-текст разделены. Нулевое совпадение в этом демонстрационном сценарии показывает механику diff и не интерпретируется как процент ошибок модели.
+
+### Результат распознавания
+
+![Результат GigaAM: транскрипция, inference, RTF, model load и user elapsed](../assets/kidspeech-studio/03-recognition-result.png)
+
+Фактический результат GigaAM с раздельными измерениями и сохраненным FLEURS reference.
+
+### Mobile
+
+![Мобильный результат: транскрипция, метрики и повтор на другой модели](../assets/kidspeech-studio/04-mobile-result.png)
+
+Мобильная компоновка результата без горизонтального overflow.
+
+*Атрибуция demo-контента на трех последних изображениях: Google FLEURS, CC BY 4.0. Пользовательское аудио не публикуется; показатели и тексты изображений не изменены. Ссылки на лицензии: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).*
+
+## Проверка результата
+
+| Этап | Фактические проверки |
+|---|---|
+| LAB01.3 | 1,037 jobs, 0 технических отказов, 29/29 gates; CPU-only VPS feasibility |
+| LAB02 initial | 148 passed, browser acceptance успешна; независимое ревью затем выявило дефект reference |
+| LAB02 Corrective | 158 passed, 28 browser checks; reference привязан к input SHA-256 |
+| LAB03 | **173 passed, 4 deselected**, OpenSpec strict valid, **14/14 implementation tasks**, **24 browser checks** |
+| LAB03 real ASR | **6 экспериментов:** free/catalog/custom × GigaAM/faster-whisper на одном FLEURS input |
+
+Шесть экспериментов LAB03 являются функциональной приемкой трех режимов и двух моделей, а не расширенным benchmark качества. Browser acceptance использовал тестовое media device и естественный 30-секундный recording limit. Физическая приемка микрофона не заявляется.
+
+[LAB02 Corrective](../code-review/lab02-corrective.md) · [Cloud Compute Feasibility](cloud-compute-feasibility.md) · [Quality gates](../workflows/quality-gates.md)
 
 ## Личный вклад Артура
 
-Артур определил продуктовую цель KidSpeech, приоритет локальных технологий, состав дорожной карты, требования к данным и публичным границам. Он утверждал архитектурные решения и визуальную приемку, запрашивал независимые GPT reviews и принимал финальные результаты. AI-агенты выполняли реализацию, тестирование, исследования и техническую документацию.
+Артур определил продуктовую цель, приоритет локальных технологий и microphone-first сценарий, исследовательские задачи, состав дорожной карты и ограничения публичности. Он выбирал архитектурные направления, организовывал независимые GPT reviews и принимал решения по результатам измерений. AI-агенты выполняли реализацию, вычислительные эксперименты, тесты и техническую документацию.
 
-## Ограничения
+## Границы и ограничения
 
-- FLEURS-пилот не является детским или классным корпусом.
-- Потоковая latency, VAD, переспросы и production confidence не исследовались в опубликованном baseline.
-- Local Lab последовательно обрабатывает запросы и не позиционируется как production server.
-- Работа на Raspberry Pi в использованных материалах не подтверждена.
-- Чистая пересборка окружения остается отдельной задачей воспроизводимости.
+- **Local Interactive Studio:** реализован и принят локально на зафиксированных сценариях.
+- **Static Public Replay:** отдельная статическая демонстрация сохраненных результатов.
+- **VPS compute:** техническая пригодность измерена, но public web SLA не установлен.
+- **Public Interactive Deployment:** планируется отдельно и не выполнен.
+- FLEURS-пилоты не являются детской или классной речью; production readiness и Raspberry Pi deployment не подтверждены.
+- Native streaming и завершенный A/B constructor не входят в LAB03.

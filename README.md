@@ -2,56 +2,50 @@
 
 **Human-directed, research-driven, spec-governed AI-assisted engineering.**
 
-Портфолио показывает, как я организую разработку сложных систем с AI-агентами: от постановки гипотезы и спецификации до реализации, независимого ревью и корректировок. В центре — управляемый человеком инженерный процесс и проверяемые артефакты двух реальных проектов.
-
 ## English summary
 
-I design and supervise AI-assisted engineering workflows for research-heavy software. My role covers goals, domain hypotheses, constraints, architecture decisions, roadmap approval and final acceptance; implementation agents develop code, tests, experiments and documentation. This portfolio contains sanitized evidence of OpenSpec planning, reproducible ASR benchmarks, staged research gates, delegated agent work and independent corrective review.
+This portfolio presents **KidSpeech Studio**, an interactive local ASR product developed through AI-assisted implementation under my product and research direction. It combines two local models, microphone and file input, three exercise modes, 80 original tasks, reproducible experiment contracts and measured CPU-only VPS feasibility. Evidence includes 173 regression tests, 24 browser checks, 1,037 benchmark jobs and 29/29 infrastructure gates.
 
-## Компетенции
+## Созданные системы и измеренные результаты
 
-- проектирование human-in-the-loop workflows для coding и research agents;
-- Research-Driven Development с заранее заданными decision gates;
-- Spec-Driven Development с OpenSpec: proposal → design → tasks → spec delta;
-- воспроизводимые эксперименты, benchmarking и машинно-читаемые результаты;
-- автоматизированные quality gates, regression tests и corrective workflow;
-- разделение задач между главным агентом, субагентами и независимым reviewer;
-- Python-интеграции, локальный inference, состояние, надежность и observability.
+### KidSpeech Studio — Interactive ASR Laboratory
 
-## Схема работы
+**Research baseline → Audio Ingress → Local Laboratory → Interactive ASR Studio.**
 
-```mermaid
-flowchart TD
-    H["Human / Project Owner<br/>цели, гипотезы, ограничения, приемка"]
-    A["Architect / Reviewer Agent<br/>альтернативы, протокол, спецификация"]
-    I["Implementation Agent<br/>код, тесты, эксперименты, документация"]
-    V["Independent Audit Agent<br/>проверка доказательств и требований"]
-    D{"Decision gate"}
-    H --> A --> I --> V --> D
-    D -->|"ACCEPT / CONTINUE"| H
-    D -->|"REVISE"| I
-    D -->|"STOP"| H
-```
+Локальный продукт для реальных экспериментов с русской речью без сторонних ASR API:
 
-Координация идет через версионируемые артефакты: `AGENTS.md`, канонический backlog, OpenSpec change, конфигурацию эксперимента, JSON/CSV-результаты, отчет ревью и commit SHA. Подробнее: [Multi-agent development](workflows/multi-agent-development.md) и [Research & review cycle](workflows/research-and-review-cycle.md).
+- **GigaAM v4 RNN-T и faster-whisper small INT8:** распознавание, повтор одного входа на другой модели, раздельные model load и inference.
+- **Микрофон и файлы:** Web Audio API, MediaRecorder, playback, waveform, повторная запись и upload различных аудиоформатов.
+- **Три режима:** свободная речь, интерактивный диктант и собственный текст; 80 оригинальных заданий в 8 категориях.
+- **Интерпретация результата:** WER/CER/RTF, визуальное сопоставление текстов, допустимые варианты произнесения и browser user elapsed.
+- **Воспроизводимость:** versioned experiment contract, SHA-256 identity, export/import/repeat и временная обработка аудио.
 
-## Research-Driven и Spec-Driven Development
+[Продуктовый кейс и скриншоты](case-studies/kidspeech.md) · [Методика метрик](research/asr-metrics.md)
 
-**Research-Driven Development** начинает работу с проверяемой гипотезы. Протокол фиксирует данные, метрики, правила нормализации, ограничения и условия `CONTINUE / REVISE / STOP` до дорогой реализации. Отрицательный результат сохраняется и может закрыть направление.
+| Проверка | Фактический результат |
+|---|---|
+| LAB03 regression | **173 passed, 4 deselected** |
+| LAB03 OpenSpec | **strict valid**, 14/14 implementation tasks |
+| Desktop/mobile browser | **24 checks** с тестовым media device |
+| Реальная функциональная приемка ASR | **6 экспериментов:** 3 режима × 2 модели на одном FLEURS input |
+| CPU-only VPS feasibility | **1,037 jobs, 0 технических отказов, 29/29 gates** |
 
-**Spec-Driven Development** переводит согласованное решение в требования и сценарии приемки. OpenSpec отделяет действующие требования от предлагаемого изменения; реализация, независимое ревью и архивация связаны конкретными коммитами.
+Шесть LAB03-экспериментов проверяют функциональность, а не расширенное качество распознавания. Автоматизация микрофона не заменяет приемку физического оборудования. Показатели этапов не объединяются в общую статистику.
 
-[Sanitized research protocol](research/experiment-protocol.md) · [Завершенный OpenSpec change](openspec/examples/study-001a/README.md) · [Quality gates](workflows/quality-gates.md)
+![Главный экран KidSpeech Studio: свободная речь, диктант, собственный текст, микрофон, upload и demo](assets/kidspeech-studio/01-main-screen.png)
 
-## Инженерные кейсы
+*LAB03: три режима и три источника входа в локальном интерфейсе.*
 
-### KidSpeech — Speech Engineering Lab
+#### Границы реализации
 
-Локальная лаборатория русского ASR и исследовательский контур для образовательного робота. Реализованы единый audio ingress, адаптеры GigaAM и faster-whisper, WER/CER/RTF, раздельные замеры загрузки и инференса, RSS, model cache с Cold/Warm, JSON/CSV-результаты и browser acceptance.
+| Контур | Статус |
+|---|---|
+| Local Interactive Studio | **Реализован и проверен локально** |
+| Static Public Replay | **Статическая демонстрация сохраненных результатов** |
+| VPS compute | **Измерена техническая пригодность конфигурации** |
+| Public Interactive Deployment | **Планируется отдельно; не выполнен** |
 
-В опубликованном пилоте обе модели обработали 12/12 записей. Малый набор FLEURS используется как инженерный baseline; качество на детской речи и промышленная готовность по нему не оцениваются.
-
-[Кейс KidSpeech](case-studies/kidspeech.md) · [Benchmark и ограничения](research/benchmark-example/README.md)
+[Cloud Compute Feasibility](case-studies/cloud-compute-feasibility.md): Ubuntu 24.04, 2 vCPU / 4 GB RAM / 40 GB NVMe. Для 30-секундного входа warm p50: **GigaAM 2,672 с**, **faster-whisper 8,185 с**, **sequential A/B wall 11,253 с**.
 
 ### QUIK Robot — Algorithmic Trading System
 
@@ -59,33 +53,43 @@ flowchart TD
 
 [Кейс Algorithmic Trading](case-studies/algorithmic-trading.md)
 
-## Наиболее показательные артефакты
+## Доказательства инженерного процесса
 
-1. [Реальный AGENTS.md проекта KidSpeech](agent-configs/selected-examples/kidspeech/AGENTS.md) — исследования, воспроизводимость, данные и Git workflow.
-2. [OpenSpec Study #001A](openspec/examples/study-001a/README.md) — полный завершенный change с двумя specification deltas.
-3. [Corrective case study](code-review/corrective-case-study.md) — implementation → independent review → corrective → acceptance.
-4. [ASR benchmark](research/benchmark-example/README.md) — одинаковый вход, фактические метрики и ограниченный вывод.
-5. [Sanitized staged protocol](research/experiment-protocol.md) — заранее определенные этапы и фактическое решение STOP.
+- [LAB02 Corrective](code-review/lab02-corrective.md): успешная автоматическая приемка, независимое ревью смысла WER и привязка reference к input SHA-256.
+- [Study #001A Corrective](code-review/corrective-case-study.md): исторический цикл implementation → independent review → corrective → acceptance.
+- [Завершенный OpenSpec change](openspec/examples/study-001a/README.md): proposal, design, tasks и specification deltas.
+- [ASR baseline](research/benchmark-example/README.md): одинаковый вход, фактические метрики и ограничения пилота.
+- [Research protocol](research/experiment-protocol.md): заранее определенные этапы и решения CONTINUE / REVISE / STOP.
+- [Multi-agent development](workflows/multi-agent-development.md) и [quality gates](workflows/quality-gates.md): роли, handoff, regression и browser acceptance.
 
-Метки `verbatim extract`, `sanitized extract` и `case-study synthesis` различают точные копии, безопасно адаптированные материалы и обобщающие описания. Правила отбора: [PUBLICATION.md](PUBLICATION.md).
+Метки `verbatim extract`, `sanitized extract` и `case-study synthesis` различают происхождение материалов. Правила отбора: [PUBLICATION.md](PUBLICATION.md).
+
+## Human-directed AI-assisted engineering
+
+**Research-Driven Development** связывает гипотезу, данные, метрики и decision gate до дорогой реализации. **Spec-Driven Development** переводит решения в OpenSpec requirements и сценарии приемки. Координация идет через `AGENTS.md`, канонический backlog, версионируемые эксперименты, отчеты ревью и commit SHA.
+
+```mermaid
+flowchart LR
+    H["Human / Project Owner<br/>цели, гипотезы, ограничения, приемка"] --> A["Architect / Reviewer<br/>протокол и спецификация"]
+    A --> I["Implementation Agent<br/>код, тесты, эксперименты"]
+    I --> V["Independent Audit<br/>проверка доказательств"]
+    V --> D{"Decision gate"}
+    D -->|"ACCEPT / CONTINUE"| H
+    D -->|"REVISE"| I
+    D -->|"STOP"| H
+```
 
 ## My Personal Contribution
 
 Лично я:
 
-- формулирую продуктовые цели, предметные гипотезы и критерии полезности;
-- задаю ограничения по риску, конфиденциальности, данным и допустимым изменениям;
-- выбираю архитектурные решения и утверждаю дорожную карту;
-- определяю, когда требуется исследование, спецификация, corrective или остановка;
-- утверждаю переходы между этапами и выполняю финальную приемку по доказательствам;
-- принимаю решения о production-действиях и публикации.
+- формулирую продуктовые и исследовательские задачи, гипотезы и критерии полезности;
+- выбираю направления и архитектурные решения, управляю дорожной картой и ограничениями;
+- организую независимое ревью и принимаю решения по результатам экспериментов;
+- утверждаю переходы между этапами, публикацию и production-действия.
 
-Implementation agents создают код, тесты, исследовательские скрипты и большую часть технической документации. Мой вклад — direction, архитектурные и предметные решения, управление контекстом, независимая проверка через дополнительных агентов и ответственность за acceptance.
+AI-агенты выполняют программную реализацию, вычислительные эксперименты, автоматизированные тесты, техническую документацию и дополнительные независимые проверки. Мой вклад — product/research direction, управление контекстом и acceptance.
 
 ## Границы автоматизации
 
-- Подтвержденный контур — интерактивные агенты, субагенты с отдельными worktrees и file/Git-based handoff между ролями.
-- Merge, archive и production-действия требуют предусмотренных проектом проверок и решения оператора.
-- Запуск тестов агентом является quality gate; интеграция агента в CI/CD в представленных материалах не подтверждена.
-- Автономная двусторонняя оркестрация Codex ↔ Kimi Code в представленных материалах не подтверждена; используемый доказанный механизм — управляемая передача артефактов и коммитов.
-- Экспериментальные результаты действительны только для зафиксированных данных, окружения и протокола.
+Подтвержденный контур — интерактивные агенты, субагенты с отдельными worktrees и file/Git-based handoff. Merge и production-действия требуют проверок и решения оператора. Agent-managed CI/CD, автономная Codex ↔ Kimi orchestration и расширенные выводы за пределами зафиксированных протоколов не заявляются.

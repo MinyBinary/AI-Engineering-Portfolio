@@ -24,3 +24,11 @@ code-review/corrective-case-study.md
 case-studies/kidspeech.md
 case-studies/algorithmic-trading.md
 audits/publication-gate.md
+research/asr-metrics.md
+case-studies/cloud-compute-feasibility.md
+code-review/lab02-corrective.md
+audits/product-research-update-2026-12-16.md
+assets/kidspeech-studio/01-main-screen.png
+assets/kidspeech-studio/02-dictation.png
+assets/kidspeech-studio/03-recognition-result.png
+assets/kidspeech-studio/04-mobile-result.png
