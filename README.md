@@ -6,14 +6,15 @@
 
 ## English summary
 
-This portfolio presents three engineering products: **KidSpeech Studio**, **Task Docker** and **QUIK Robot**. It emphasizes working interfaces, reproducible experiments, isolated Windows acceptance and clearly stated limitations. My role as **HS Broker** covers product decisions, priorities and acceptance; **AI Publisher** covers architecture and independent review, while **AI Subscriber** covers implementation and testing.
+This portfolio presents three engineering products: **KidSpeech Studio**, **Task Docker** and **QUIK Robot**. It emphasizes working interfaces, reproducible experiments, isolated Windows acceptance and clearly stated limitations. My role as **HS Broker** covers product decisions, priorities and acceptance; **AI Publisher** covers architecture and independent review, **AI Subscriber** covers implementation and testing, and **AI Advisor** provides second opinions and risk review when needed.
 
 ## Task Docker — трекер задач и Windows-приложение
 
 Локальный трекер с доской из четырех статусов, исполнителем и наблюдателями, комментариями, сроками, архивом, управлением пользователями и HTTP API. Самостоятельная версия работает в собственном окне с локальным SQLite и не требует установленного Python при наличии WebView2 Runtime.
 
-- **58/58 тестов исходного проекта** и управляемая проверка 16 реплик Арчибальда.
+- **67/67 тестов исходного проекта** и управляемая проверка 16 реплик Арчибальда.
 - Перенос задач мышью между статусами с серверной проверкой прав и сохранением через API.
+- Пять тем и индивидуальные настройки пользователя, сохраняемые в SQLite при смене порта.
 - Изолированная Windows Evaluation: создание, срок, статус, комментарий, архив и перенос мышью — **PASS**.
 - Повторная распаковка сохраняет первую активацию и локальные данные.
 - Evaluation: **168 часов**, Windows x64, подпись отсутствует.
@@ -22,7 +23,7 @@ This portfolio presents three engineering products: **KidSpeech Studio**, **Task
 
 ![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
 
-**Статус загрузки:** [Task Docker Evaluation 1.0.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.0.0) опубликована и проверена анонимным скачиванием. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.0.0/TaskDocker-Evaluation.zip). Размер и SHA-256 указаны в [кейсе](case-studies/task-docker.md) и [PUBLICATION.md](PUBLICATION.md).
+**Статус загрузки:** версия 1.1.0 с темами оформления прошла проверку и готовится к отдельному релизу. До анонимной проверки нового asset доступна [предыдущая Evaluation 1.0.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.0.0). Размер и SHA-256 нового кандидата указаны в [кейсе](case-studies/task-docker.md) и [PUBLICATION.md](PUBLICATION.md).
 
 ## KidSpeech Studio — Interactive ASR Laboratory
 
@@ -70,5 +71,6 @@ This portfolio presents three engineering products: **KidSpeech Studio**, **Task
 - **HS Broker (Артур):** продуктовые и исследовательские задачи, гипотезы, направления, архитектурные решения, дорожная карта, ограничения и приемка.
 - **AI Publisher:** архитектура и независимое ревью доказательств.
 - **AI Subscriber:** реализация, вычислительные эксперименты, автоматизированные тесты и техническая документация.
+- **AI Advisor:** второе мнение, альтернативы и оценка рисков по необходимости; решение остаётся за HS Broker.
 
 Вклад каждого участника описывается по фактическим материалам проекта. Публикуемые результаты не раскрывают внутреннюю конфигурацию или детали автоматизации разработки.
