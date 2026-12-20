@@ -2,7 +2,7 @@
 
 **Продукты, реальные интерфейсы и измеряемые инженерные результаты.**
 
-Здесь можно посмотреть локальные приложения и проверенные сценарии. Task Docker представлен кейсом, новыми снимками и Windows Evaluation; проверенный архив подготовлен к версионированному релизу.
+Здесь можно посмотреть локальные приложения и проверенные сценарии. Task Docker представлен кейсом, новыми снимками и опубликованной Windows Evaluation.
 
 ## English summary
 
@@ -22,7 +22,7 @@ This portfolio presents three engineering products: **KidSpeech Studio**, **Task
 
 ![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
 
-**Статус загрузки:** новый Evaluation прошёл повторный аудит. Версионированный релиз подготавливается; ссылка появится после проверки анонимного скачивания. Размер и SHA-256 указаны в [кейсе](case-studies/task-docker.md) и [PUBLICATION.md](PUBLICATION.md).
+**Статус загрузки:** [Task Docker Evaluation 1.0.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.0.0) опубликована и проверена анонимным скачиванием. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.0.0/TaskDocker-Evaluation.zip). Размер и SHA-256 указаны в [кейсе](case-studies/task-docker.md) и [PUBLICATION.md](PUBLICATION.md).
 
 ## KidSpeech Studio — Interactive ASR Laboratory
 
