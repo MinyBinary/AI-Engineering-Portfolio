@@ -2,7 +2,11 @@
 
 ## Текущий статус · Evaluation 1.1.0
 
-**VERIFIED LOCALLY · RELEASE PENDING.** Кандидат с пятью темами прошёл повторный аудит: 47 860 394 байта, SHA-256 `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`, тег `taskdocker-evaluation-1.1.0`. Публичная версия 1.0.0 сохраняется до анонимной проверки нового asset. Целевой commit будет зафиксирован после подготовки портфолио.
+**PUBLISHED · ANONYMOUS DOWNLOAD VERIFIED.** Кандидат с пятью темами прошёл повторный аудит: 47 860 394 байта, SHA-256 `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`, тег `taskdocker-evaluation-1.1.0`, целевой commit `ca1b81aa04d8ff087369f1758481cfe4ac2cf380`. Анонимно скачанный ZIP побайтово совпал с кандидатом; SHA-256 и CRC совпали.
+
+Релиз: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0
+
+Прямой ZIP: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip
 
 ## Исторический статус · Evaluation 1.0.0
 

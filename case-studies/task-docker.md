@@ -57,11 +57,11 @@ Task Docker объединяет командный трекер, локальн
 4. Перетащить карточку, обновить страницу и проверить сохранение статуса и срока.
 5. Добавить комментарий и архивировать задачу.
 
-### Версия 1.1.0
+### Скачивание версии 1.1.0
 
-Новый кандидат: **47 860 394 байта**, SHA-256 `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`. Повторный аудит пройден, версионированный релиз подготавливается.
+[Релиз Task Docker Evaluation 1.1.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0) · [прямой ZIP по тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip).
 
-До проверки новой анонимной загрузки доступна [предыдущая Evaluation 1.0.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.0.0). После публикации на витрине останется только актуальная версия.
+Новый ZIP: **47 860 394 байта**, SHA-256 `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`. Повторный аудит и анонимная загрузка пройдены; SHA-256 и CRC совпали с проверенным кандидатом.
 
 ## Скриншоты
 

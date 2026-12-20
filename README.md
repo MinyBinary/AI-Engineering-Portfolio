@@ -23,7 +23,7 @@ This portfolio presents three engineering products: **KidSpeech Studio**, **Task
 
 ![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
 
-**Статус загрузки:** версия 1.1.0 с темами оформления прошла проверку и готовится к отдельному релизу. До анонимной проверки нового asset доступна [предыдущая Evaluation 1.0.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.0.0). Размер и SHA-256 нового кандидата указаны в [кейсе](case-studies/task-docker.md) и [PUBLICATION.md](PUBLICATION.md).
+**Статус загрузки:** [Task Docker Evaluation 1.1.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0) — актуальная версия с темами оформления. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip). SHA-256 и CRC проверены анонимным скачиванием.
 
 ## KidSpeech Studio — Interactive ASR Laboratory
 

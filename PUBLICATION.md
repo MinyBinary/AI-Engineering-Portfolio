@@ -70,7 +70,10 @@
 - SHA-256: `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`.
 - Тег: `taskdocker-evaluation-1.1.0`.
 - Цифровая подпись EXE: отсутствует (`NotSigned`).
-- Статус: **VERIFIED LOCALLY · RELEASE PENDING**. Новая сборка и миграция настроек проверены; версия 1.0.0 остаётся доступной до анонимной проверки нового asset.
+- Статус: **PUBLISHED · ANONYMOUS DOWNLOAD VERIFIED**. Новая сборка и миграция настроек проверены; анонимный ZIP побайтово совпал с кандидатом, SHA-256 и CRC совпали.
+- Релиз: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0
+- Прямой asset: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip
+- Целевой commit: `ca1b81aa04d8ff087369f1758481cfe4ac2cf380`.
 
 ## Права
 
