@@ -1,95 +1,73 @@
 # AI Engineering Portfolio — Артур
 
-**Human-directed, research-driven, spec-governed AI-assisted engineering.**
+**Продукты, реальные интерфейсы и измеряемые инженерные результаты.**
+
+Здесь можно посмотреть локальные приложения и проверенные сценарии. Task Docker представлен кейсом и скриншотами; скачивание Evaluation не опубликовано из-за неподтвержденных прав на часть содержимого архива.
 
 ## English summary
 
-This portfolio presents **KidSpeech Studio**, an interactive local ASR product developed through AI-assisted implementation under my product and research direction. It combines two local models, microphone and file input, three exercise modes, 80 original tasks, reproducible experiment contracts and measured CPU-only VPS feasibility. Evidence includes 173 regression tests, 24 browser checks, 1,037 benchmark jobs and 29/29 infrastructure gates.
+This portfolio presents three engineering products: **KidSpeech Studio**, **Task Docker** and **QUIK Robot**. It emphasizes working interfaces, reproducible experiments, isolated Windows acceptance and clearly stated limitations. My role as **HS Broker** covers product decisions, priorities and acceptance; **AI Publisher** covers architecture and independent review, while **AI Subscriber** covers implementation and testing.
 
-## Созданные системы и измеренные результаты
+## Task Docker — трекер задач и Windows-приложение
 
-### KidSpeech Studio — Interactive ASR Laboratory
+Локальный трекер с доской из четырех статусов, исполнителем и наблюдателями, комментариями, сроками, архивом, управлением пользователями и HTTP API. Самостоятельная версия работает в собственном окне с локальным SQLite и не требует установленного Python при наличии WebView2 Runtime.
+
+- **51/51 тестов исходного проекта**.
+- Изолированная распаковка: создание, срок, статус, комментарий и архив — **PASS**.
+- Повторная распаковка сохраняет первую активацию и локальные данные.
+- Evaluation: **168 часов**, Windows x64, подпись отсутствует.
+
+[Кейс Task Docker и инструкции](case-studies/task-docker.md)
+
+![Доска Task Docker с четырьмя статусами и демонстрационными задачами](assets/task-docker/01-board.png)
+
+**Статус загрузки:** ZIP не опубликован. Панорама и цитаты внутри архива не прошли проверку прав на распространение; битая ссылка не предлагается. Подробности: [PUBLICATION.md](PUBLICATION.md).
+
+## KidSpeech Studio — Interactive ASR Laboratory
 
 **Research baseline → Audio Ingress → Local Laboratory → Interactive ASR Studio.**
 
-Локальный продукт для реальных экспериментов с русской речью без сторонних ASR API:
+Локальный продукт для экспериментов с русской речью без сторонних ASR API:
 
-- **GigaAM v4 RNN-T и faster-whisper small INT8:** распознавание, повтор одного входа на другой модели, раздельные model load и inference.
-- **Микрофон и файлы:** Web Audio API, MediaRecorder, playback, waveform, повторная запись и upload различных аудиоформатов.
-- **Три режима:** свободная речь, интерактивный диктант и собственный текст; 80 оригинальных заданий в 8 категориях.
-- **Интерпретация результата:** WER/CER/RTF, визуальное сопоставление текстов, допустимые варианты произнесения и browser user elapsed.
-- **Воспроизводимость:** versioned experiment contract, SHA-256 identity, export/import/repeat и временная обработка аудио.
+- GigaAM v4 RNN-T и faster-whisper small INT8, повтор одного входа на другой модели;
+- микрофон, Web Audio API, MediaRecorder, playback, waveform и upload;
+- свободная речь, интерактивный диктант и собственный текст;
+- 80 оригинальных заданий в 8 категориях, визуальное сопоставление и допустимые варианты произнесения;
+- WER/CER/RTF, model load, inference, user elapsed и versioned experiment contract с SHA-256.
 
 [Продуктовый кейс и скриншоты](case-studies/kidspeech.md) · [Методика метрик](research/asr-metrics.md)
 
 | Проверка | Фактический результат |
 |---|---|
-| LAB03 regression | **173 passed, 4 deselected** |
-| LAB03 OpenSpec | **strict valid**, 14/14 implementation tasks |
+| LAB03 regression и specification | **173 passed, 4 deselected; strict valid; 14/14 tasks** |
 | Desktop/mobile browser | **24 checks** с тестовым media device |
-| Реальная функциональная приемка ASR | **6 экспериментов:** 3 режима × 2 модели на одном FLEURS input |
+| Функциональная приемка ASR | **6 экспериментов:** 3 режима × 2 модели на одном FLEURS input |
 | CPU-only VPS feasibility | **1,037 jobs, 0 технических отказов, 29/29 gates** |
 
-Шесть LAB03-экспериментов проверяют функциональность, а не расширенное качество распознавания. Автоматизация микрофона не заменяет приемку физического оборудования. Показатели этапов не объединяются в общую статистику.
+Шесть экспериментов не являются расширенным качественным benchmark. Физическая приемка микрофона и публичный interactive deployment не заявляются.
 
-![Главный экран KidSpeech Studio: свободная речь, диктант, собственный текст, микрофон, upload и demo](assets/kidspeech-studio/01-main-screen.png)
+[Cloud Compute Feasibility](case-studies/cloud-compute-feasibility.md): warm p50 для 30-секундного входа — **GigaAM 2,672 с**, **faster-whisper 8,185 с**, **sequential A/B wall 11,253 с**.
 
-*LAB03: три режима и три источника входа в локальном интерфейсе.*
+## QUIK Robot — Algorithmic Trading System
 
-#### Границы реализации
-
-| Контур | Статус |
-|---|---|
-| Local Interactive Studio | **Реализован и проверен локально** |
-| Static Public Replay | **Статическая демонстрация сохраненных результатов** |
-| VPS compute | **Измерена техническая пригодность конфигурации** |
-| Public Interactive Deployment | **Планируется отдельно; не выполнен** |
-
-[Cloud Compute Feasibility](case-studies/cloud-compute-feasibility.md): Ubuntu 24.04, 2 vCPU / 4 GB RAM / 40 GB NVMe. Для 30-секундного входа warm p50: **GigaAM 2,672 с**, **faster-whisper 8,185 с**, **sequential A/B wall 11,253 с**.
-
-### QUIK Robot — Algorithmic Trading System
-
-Многокомпонентная Python/QUIK-система с историческим replay, адаптивными рекомендациями, durable state, reconciliation, мониторингом и operator-gated риск-контуром. Публичный кейс описывает только архитектуру и исследовательский процесс; стратегии, параметры, финансовые результаты и execution-детали исключены.
+Многокомпонентная Python/QUIK-система с историческим replay, адаптивными рекомендациями, durable state, reconciliation, мониторингом и риск-контуром, решения в котором принимает HS Broker. Публичный кейс описывает только архитектуру и исследовательский процесс; стратегии, параметры, финансовые результаты и execution-детали исключены.
 
 [Кейс Algorithmic Trading](case-studies/algorithmic-trading.md)
 
-## Доказательства инженерного процесса
+## Доказательства инженерных результатов
 
-- [LAB02 Corrective](code-review/lab02-corrective.md): успешная автоматическая приемка, независимое ревью смысла WER и привязка reference к input SHA-256.
-- [Study #001A Corrective](code-review/corrective-case-study.md): исторический цикл implementation → independent review → corrective → acceptance.
-- [Завершенный OpenSpec change](openspec/examples/study-001a/README.md): proposal, design, tasks и specification deltas.
+- [LAB02 Corrective](code-review/lab02-corrective.md): независимое ревью смысла WER и привязка reference к input SHA-256.
+- [Study #001A Corrective](code-review/corrective-case-study.md): implementation → review → corrective → acceptance.
 - [ASR baseline](research/benchmark-example/README.md): одинаковый вход, фактические метрики и ограничения пилота.
 - [Research protocol](research/experiment-protocol.md): заранее определенные этапы и решения CONTINUE / REVISE / STOP.
-- [Multi-agent development](workflows/multi-agent-development.md) и [quality gates](workflows/quality-gates.md): роли, handoff, regression и browser acceptance.
+- [Product quality gates](workflows/quality-gates.md): regression, browser и изолированная приемка.
 
-Метки `verbatim extract`, `sanitized extract` и `case-study synthesis` различают происхождение материалов. Правила отбора: [PUBLICATION.md](PUBLICATION.md).
+Метки `verbatim extract`, `sanitized extract` и `case-study synthesis` различают происхождение материалов. Правила публикации: [PUBLICATION.md](PUBLICATION.md).
 
-## Human-directed AI-assisted engineering
+## Роли
 
-**Research-Driven Development** связывает гипотезу, данные, метрики и decision gate до дорогой реализации. **Spec-Driven Development** переводит решения в OpenSpec requirements и сценарии приемки. Координация идет через `AGENTS.md`, канонический backlog, версионируемые эксперименты, отчеты ревью и commit SHA.
+- **HS Broker (Артур):** продуктовые и исследовательские задачи, гипотезы, направления, архитектурные решения, дорожная карта, ограничения и приемка.
+- **AI Publisher:** архитектура и независимое ревью доказательств.
+- **AI Subscriber:** реализация, вычислительные эксперименты, автоматизированные тесты и техническая документация.
 
-```mermaid
-flowchart LR
-    H["Human / Project Owner<br/>цели, гипотезы, ограничения, приемка"] --> A["Architect / Reviewer<br/>протокол и спецификация"]
-    A --> I["Implementation Agent<br/>код, тесты, эксперименты"]
-    I --> V["Independent Audit<br/>проверка доказательств"]
-    V --> D{"Decision gate"}
-    D -->|"ACCEPT / CONTINUE"| H
-    D -->|"REVISE"| I
-    D -->|"STOP"| H
-```
-
-## My Personal Contribution
-
-Лично я:
-
-- формулирую продуктовые и исследовательские задачи, гипотезы и критерии полезности;
-- выбираю направления и архитектурные решения, управляю дорожной картой и ограничениями;
-- организую независимое ревью и принимаю решения по результатам экспериментов;
-- утверждаю переходы между этапами, публикацию и production-действия.
-
-AI-агенты выполняют программную реализацию, вычислительные эксперименты, автоматизированные тесты, техническую документацию и дополнительные независимые проверки. Мой вклад — product/research direction, управление контекстом и acceptance.
-
-## Границы автоматизации
-
-Подтвержденный контур — интерактивные агенты, субагенты с отдельными worktrees и file/Git-based handoff. Merge и production-действия требуют проверок и решения оператора. Agent-managed CI/CD, автономная Codex ↔ Kimi orchestration и расширенные выводы за пределами зафиксированных протоколов не заявляются.
+Вклад каждого участника описывается по фактическим материалам проекта. Публикуемые результаты не раскрывают внутреннюю конфигурацию или детали автоматизации разработки.

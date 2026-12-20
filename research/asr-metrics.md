@@ -1,6 +1,6 @@
 # ASR metrics and prompt comparison
 
-**Тип:** sanitized methodology extract. Источник: фактические функции MyAudioProject `src/myaudio_asr/metrics.py` и `src/myaudio_asr/exercises.py`, LAB03 commit `0399434fa4270ac2b6482f202f62a613e154af57`. Код реализован AI-агентами; здесь описан проверенный вычислительный контракт.
+**Тип:** sanitized methodology extract. Источник: фактические функции MyAudioProject `src/myaudio_asr/metrics.py` и `src/myaudio_asr/exercises.py`, LAB03 commit `0399434fa4270ac2b6482f202f62a613e154af57`. Код реализован AI Subscriber; здесь описан проверенный вычислительный контракт.
 
 ## Edit distance, WER и CER
 
