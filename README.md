@@ -2,32 +2,23 @@
 
 **Продукты, реальные интерфейсы и измеряемые инженерные результаты.**
 
-Здесь можно посмотреть локальные приложения и проверенные сценарии. Task Docker представлен кейсом, новыми снимками и опубликованной Windows Evaluation.
+Здесь можно посмотреть локальные приложения, публичный replay и проверенные сценарии. **KidSpeech Studio: [открыть сайт kidspeech.ru](https://kidspeech.ru/).**
 
 ## English summary
 
-This portfolio presents three engineering products: **KidSpeech Studio**, **Task Docker** and **QUIK Robot**. It emphasizes working interfaces, reproducible experiments, isolated Windows acceptance and clearly stated limitations. My role as **HS Broker** covers product decisions, priorities and acceptance; **AI Publisher** covers architecture and independent review, **AI Subscriber** covers implementation and testing, and **AI Advisor** provides second opinions and risk review when needed.
+This portfolio presents three engineering products: **QUIK Robot**, **KidSpeech Studio** and **Task Docker**. It emphasizes working interfaces, reproducible experiments, isolated Windows acceptance and clearly stated limitations. My role as **HS Broker** covers product decisions, priorities and acceptance; **AI Publisher** covers architecture and independent review, **AI Subscriber** covers implementation and testing, and **AI Advisor** provides second opinions and risk review when needed.
 
-## Task Docker — трекер задач и Windows-приложение
+## QUIK Robot — Algorithmic Trading System
 
-Локальный трекер с доской из четырех статусов, исполнителем и наблюдателями, комментариями, сроками, архивом, управлением пользователями и HTTP API. Самостоятельная версия работает в собственном окне с локальным SQLite и не требует установленного Python при наличии WebView2 Runtime.
+Многокомпонентная Python/QUIK-система с историческим replay, адаптивными рекомендациями, durable state, reconciliation, мониторингом и риск-контуром, решения в котором принимает HS Broker. Публичный кейс описывает только архитектуру и исследовательский процесс; стратегии, параметры, финансовые результаты и execution-детали исключены.
 
-- **67/67 тестов исходного проекта** и управляемая проверка 16 реплик Арчибальда.
-- Перенос задач мышью между статусами с серверной проверкой прав и сохранением через API.
-- Пять тем и индивидуальные настройки пользователя, сохраняемые в SQLite при смене порта.
-- Изолированная Windows Evaluation: создание, срок, статус, комментарий, архив и перенос мышью — **PASS**.
-- Повторная распаковка сохраняет первую активацию и локальные данные.
-- Evaluation: **168 часов**, Windows x64, подпись отсутствует.
-
-[Кейс Task Docker и инструкции](case-studies/task-docker.md)
-
-![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
-
-**Статус загрузки:** [Task Docker Evaluation 1.1.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0) — актуальная версия с темами оформления. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip). SHA-256 и CRC проверены анонимным скачиванием.
+[Кейс Algorithmic Trading](case-studies/algorithmic-trading.md)
 
 ## KidSpeech Studio — Interactive ASR Laboratory
 
 **Research baseline → Audio Ingress → Local Laboratory → Interactive ASR Studio.**
+
+**Публичная демонстрация: [kidspeech.ru](https://kidspeech.ru/).** На сайте доступен replay сохраненных результатов; live inference не заявляется.
 
 Локальный продукт для экспериментов с русской речью без сторонних ASR API:
 
@@ -50,11 +41,22 @@ This portfolio presents three engineering products: **KidSpeech Studio**, **Task
 
 [Cloud Compute Feasibility](case-studies/cloud-compute-feasibility.md): warm p50 для 30-секундного входа — **GigaAM 2,672 с**, **faster-whisper 8,185 с**, **sequential A/B wall 11,253 с**.
 
-## QUIK Robot — Algorithmic Trading System
+## Task Docker — трекер задач и Windows-приложение
 
-Многокомпонентная Python/QUIK-система с историческим replay, адаптивными рекомендациями, durable state, reconciliation, мониторингом и риск-контуром, решения в котором принимает HS Broker. Публичный кейс описывает только архитектуру и исследовательский процесс; стратегии, параметры, финансовые результаты и execution-детали исключены.
+Локальный трекер с доской из четырех статусов, исполнителем и наблюдателями, комментариями, сроками, архивом, управлением пользователями и HTTP API. Самостоятельная версия работает в собственном окне с локальным SQLite и не требует установленного Python при наличии WebView2 Runtime.
 
-[Кейс Algorithmic Trading](case-studies/algorithmic-trading.md)
+- **67/67 тестов исходного проекта** и управляемая проверка 16 реплик Арчибальда.
+- Перенос задач мышью между статусами с серверной проверкой прав и сохранением через API.
+- Пять тем и индивидуальные настройки пользователя, сохраняемые в SQLite при смене порта.
+- Изолированная Windows Evaluation: создание, срок, статус, комментарий, архив и перенос мышью — **PASS**.
+- Повторная распаковка сохраняет первую активацию и локальные данные.
+- Evaluation: **168 часов**, Windows x64, подпись отсутствует.
+
+[Кейс Task Docker и инструкции](case-studies/task-docker.md)
+
+![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
+
+**Статус загрузки:** [Task Docker Evaluation 1.1.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0) — актуальная версия с темами оформления. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip). SHA-256 и CRC проверены анонимным скачиванием.
 
 ## Доказательства инженерных результатов
 
