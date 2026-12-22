@@ -33,7 +33,7 @@ This portfolio presents three engineering products: **QUIK Robot**, **KidSpeech 
 
 На командной доске видны статус каждой задачи, исполнитель и срок. При переносе карточки сервер проверяет права пользователя и сохраняет новый статус через API.
 
-[Как работает доска](case-studies/task-docker.md) · [Версия для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
+[Как работает доска](case-studies/task-docker/) · [Версия для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
 
 ## Доказательства инженерных результатов
 

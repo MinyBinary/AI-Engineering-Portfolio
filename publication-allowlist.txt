@@ -12,13 +12,12 @@ code-review/lab02-corrective.md
 case-studies/kidspeech.md
 case-studies/algorithmic-trading.md
 case-studies/cloud-compute-feasibility.md
-case-studies/task-docker.md
+case-studies/task-docker/README.md
 audits/publication-gate.md
 audits/product-research-update-2026-12-16.md
-audits/task-docker-publication-2026-12-20.md
 research/asr-metrics.md
 assets/kidspeech-studio/01-main-screen.png
 assets/kidspeech-studio/02-dictation.png
 assets/kidspeech-studio/03-recognition-result.png
 assets/kidspeech-studio/04-mobile-result.png
-assets/task-docker/03-drag.png
+case-studies/task-docker/drag-and-drop.png

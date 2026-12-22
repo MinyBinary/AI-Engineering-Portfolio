@@ -65,7 +65,7 @@
 ### Task Docker Evaluation 1.1.0
 
 - Asset: `TaskDocker-Evaluation.zip`.
-- Редакция: Windows x64, пять тем оформления, 168 часов с первой успешной загрузки окна.
+- Редакция: Windows x64 с WebView2 Runtime, пять тем оформления, 168 часов с первой успешной загрузки окна.
 - Размер: `47 860 394` байта.
 - SHA-256: `294f906f0e032c87d8f5535c685b1b1d66e9a5468ff4e93d0344848e6257ea61`.
 - Тег: `taskdocker-evaluation-1.1.0`.
@@ -74,6 +74,8 @@
 - Релиз: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0
 - Прямой asset: https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip
 - Целевой commit: `ca1b81aa04d8ff087369f1758481cfe4ac2cf380`.
+
+В изолированных профилях дополнительно проверены обе роли, создание и перенос задач, сохранение данных и оформления после перезапуска. Пакет содержит лицензионные уведомления. Запуск на физически чистой Windows-системе отдельно не проверялся.
 
 ## Права
 

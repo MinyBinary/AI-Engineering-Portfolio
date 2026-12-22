@@ -17,7 +17,7 @@
 
 ## Task Docker screenshot
 
-`assets/task-docker/03-drag.png` — снимок Task Docker Evaluation 1.1.0 с демонстрационными данными. Панорама и текст реплики созданы для проекта.
+`case-studies/task-docker/drag-and-drop.png` — снимок Task Docker Evaluation 1.1.0 с демонстрационными данными. Панорама и текст реплики созданы для проекта.
 
 ## Task Docker fonts
 
