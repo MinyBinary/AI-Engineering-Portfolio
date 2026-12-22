@@ -1,6 +1,14 @@
 # KidSpeech Studio — Interactive ASR Laboratory
 
-**Тип:** case-study synthesis. Источники самостоятельного KidSpeech: Study #001–#002A, LAB01.3 `5d6f3a2`, LAB01.4 `6759a1c`, LAB02 `c7a17fa`, LAB02 Corrective `6fe60ca`, LAB03 `0399434`. Изображения — verbatim extracts из LAB03 без кадрирования и изменения показателей.
+**Тип:** case-study synthesis. Источники самостоятельного KidSpeech: Study #001–#002A, LAB01.3 `5d6f3a2`, LAB01.4 `6759a1c`, LAB02 `c7a17fa`, LAB02 Corrective `6fe60ca`, LAB03 `0399434`, LAB03.5 `71a88d97`.
+
+## Публичная версия LAB03.5
+
+В [KidSpeech Studio](https://kidspeech.ru/) можно сравнить две модели на одной записи. Запишите короткую фразу или загрузите аудиофайл до 30 секунд и 10 МиБ. Выберите GigaAM и faster-whisper, запустите распознавание и введите фактически произнесённый текст.
+
+Сервер выполняет распознавание на CPU. При правке эталона сервис заново оценивает готовые расшифровки без повторного запуска моделей. Можно увидеть, где модель заменила, пропустила или добавила слово, сопоставить время обработки и экспортировать результат в JSON.
+
+Далее показаны развитие продукта, архитектура и экраны ранней локальной версии LAB03. Изображения — verbatim extracts из LAB03 без кадрирования и изменения показателей.
 
 ## Развитие продукта
 
@@ -9,7 +17,7 @@
 3. **Local Laboratory:** browser upload, playback, waveform, model cache, Cold/Warm, реальный локальный inference и JSON export.
 4. **Interactive ASR Studio:** микрофон, три режима работы, 80 заданий, prompt comparison, versioned experiment contract и повтор эксперимента.
 
-## Архитектура
+## Архитектура локальной версии LAB03
 
 ```mermaid
 flowchart LR
@@ -28,7 +36,7 @@ flowchart LR
 
 Локальный Python backend и две модели выполняют распознавание без сторонних ASR API. Browser отвечает за запись, playback, waveform, визуальное сравнение и user elapsed от нажатия до render. Static Public Replay использует сохраненные результаты отдельно от живого локального сценария.
 
-## Реализованные возможности
+## Возможности локальной версии LAB03
 
 ### Вход и взаимодействие
 
@@ -93,6 +101,7 @@ flowchart LR
 | LAB02 Corrective | 158 passed, 28 browser checks; reference привязан к input SHA-256 |
 | LAB03 | **173 passed, 4 deselected**, strict specification valid, **14/14 implementation tasks**, **24 browser checks** |
 | LAB03 real ASR | **6 экспериментов:** free/catalog/custom × GigaAM/faster-whisper на одном FLEURS input |
+| LAB03.5 на сайте | 54 браузерные проверки, 7 результатов распознавания. При изменении эталона и импорте дополнительных запусков ASR не было |
 
 Шесть экспериментов LAB03 являются функциональной приемкой трех режимов и двух моделей, а не расширенным benchmark качества. Browser acceptance использовал тестовое media device и естественный 30-секундный recording limit. Физическая приемка микрофона не заявляется.
 
@@ -107,6 +116,6 @@ flowchart LR
 - **Local Interactive Studio:** реализован и принят локально на зафиксированных сценариях.
 - **Static Public Replay:** отдельная статическая демонстрация сохраненных результатов.
 - **VPS compute:** техническая пригодность измерена, но public web SLA не установлен.
-- **Public Interactive Deployment:** планируется отдельно и не выполнен.
+- **Публичная версия LAB03.5** обрабатывает запись после завершения ввода. Кнопка «Прервать» прекращает ожидание в браузере. Сервер может закончить уже начатые вычисления.
 - FLEURS-пилоты не являются детской или классной речью; production readiness и Raspberry Pi deployment не подтверждены.
 - Native streaming и завершенный A/B constructor не входят в LAB03.

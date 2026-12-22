@@ -2,7 +2,7 @@
 
 **Продукты, реальные интерфейсы и измеряемые инженерные результаты.**
 
-Здесь можно посмотреть локальные приложения, публичный replay и проверенные сценарии. **KidSpeech Studio: [открыть сайт kidspeech.ru](https://kidspeech.ru/).**
+В [KidSpeech Studio](https://kidspeech.ru/) можно записать фразу и сравнить, как её распознают две модели.
 
 ## English summary
 
@@ -16,30 +16,18 @@ This portfolio presents three engineering products: **QUIK Robot**, **KidSpeech 
 
 ## KidSpeech Studio — Interactive ASR Laboratory
 
-**Research baseline → Audio Ingress → Local Laboratory → Interactive ASR Studio.**
+**[Распознать речь на kidspeech.ru](https://kidspeech.ru/)**
 
-**Публичная демонстрация: [kidspeech.ru](https://kidspeech.ru/).** На сайте доступен replay сохраненных результатов; live inference не заявляется.
+Запишите фразу с микрофона или загрузите аудиофайл до 30 секунд и 10 МиБ. Сервис распознаёт русскую речь на сервере и позволяет сравнить GigaAM v4 RNN-T и faster-whisper small INT8 на одной записи.
 
-Локальный продукт для экспериментов с русской речью без сторонних ASR API:
+- Добавьте эталонный текст, чтобы увидеть ошибки в словах и символах (WER и CER), замены, пропуски и вставки. При правке эталона метрики пересчитываются без повторного распознавания.
+- Сравните время загрузки модели, время распознавания и RTF. Сохраните результат в JSON для воспроизведения эксперимента.
 
-- GigaAM v4 RNN-T и faster-whisper small INT8, повтор одного входа на другой модели;
-- микрофон, Web Audio API, MediaRecorder, playback, waveform и upload;
-- свободная речь, интерактивный диктант и собственный текст;
-- 80 оригинальных заданий в 8 категориях, визуальное сопоставление и допустимые варианты произнесения;
-- WER/CER/RTF, model load, inference, user elapsed и versioned experiment contract с SHA-256.
+Опубликованная версия LAB03.5 прошла **54 браузерные проверки**. В ходе приёмки получено **7 результатов распознавания**. Для проверки микрофона использовалось виртуальное устройство.
 
 [Продуктовый кейс и скриншоты](case-studies/kidspeech.md) · [Методика метрик](research/asr-metrics.md)
 
-| Проверка | Фактический результат |
-|---|---|
-| LAB03 regression и specification | **173 passed, 4 deselected; strict valid; 14/14 tasks** |
-| Desktop/mobile browser | **24 checks** с тестовым media device |
-| Функциональная приемка ASR | **6 экспериментов:** 3 режима × 2 модели на одном FLEURS input |
-| CPU-only VPS feasibility | **1,037 jobs, 0 технических отказов, 29/29 gates** |
-
-Шесть экспериментов не являются расширенным качественным benchmark. Физическая приемка микрофона и публичный interactive deployment не заявляются.
-
-[Cloud Compute Feasibility](case-studies/cloud-compute-feasibility.md): warm p50 для 30-секундного входа — **GigaAM 2,672 с**, **faster-whisper 8,185 с**, **sequential A/B wall 11,253 с**.
+[Испытания VPS на CPU](case-studies/cloud-compute-feasibility.md) прошли без технических отказов на 1 037 заданиях. Для 30-секундной записи медианное время после прогрева составило **2,672 с** у GigaAM и **8,185 с** у faster-whisper. Медиана для последовательного сравнения двух моделей составила **11,253 с**.
 
 ## Task Docker — трекер задач и Windows-приложение
 
