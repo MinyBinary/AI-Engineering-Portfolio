@@ -21,6 +21,4 @@ assets/kidspeech-studio/01-main-screen.png
 assets/kidspeech-studio/02-dictation.png
 assets/kidspeech-studio/03-recognition-result.png
 assets/kidspeech-studio/04-mobile-result.png
-assets/task-docker/01-board.png
-assets/task-docker/02-settings.png
 assets/task-docker/03-drag.png

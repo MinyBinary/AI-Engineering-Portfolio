@@ -31,20 +31,9 @@ This portfolio presents three engineering products: **QUIK Robot**, **KidSpeech 
 
 ## Task Docker — трекер задач и Windows-приложение
 
-Локальный трекер с доской из четырех статусов, исполнителем и наблюдателями, комментариями, сроками, архивом, управлением пользователями и HTTP API. Самостоятельная версия работает в собственном окне с локальным SQLite и не требует установленного Python при наличии WebView2 Runtime.
+На командной доске видны статус каждой задачи, исполнитель и срок. При переносе карточки сервер проверяет права пользователя и сохраняет новый статус через API.
 
-- **67/67 тестов исходного проекта** и управляемая проверка 16 реплик Арчибальда.
-- Перенос задач мышью между статусами с серверной проверкой прав и сохранением через API.
-- Пять тем и индивидуальные настройки пользователя, сохраняемые в SQLite при смене порта.
-- Изолированная Windows Evaluation: создание, срок, статус, комментарий, архив и перенос мышью — **PASS**.
-- Повторная распаковка сохраняет первую активацию и локальные данные.
-- Evaluation: **168 часов**, Windows x64, подпись отсутствует.
-
-[Кейс Task Docker и инструкции](case-studies/task-docker.md)
-
-![Доска Task Docker с портовой панорамой, Арчибальдом и четырьмя статусами](assets/task-docker/01-board.png)
-
-**Статус загрузки:** [Task Docker Evaluation 1.1.0](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0) — актуальная версия с темами оформления. [Прямой ZIP по конкретному тегу](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/download/taskdocker-evaluation-1.1.0/TaskDocker-Evaluation.zip). SHA-256 и CRC проверены анонимным скачиванием.
+[Как работает доска](case-studies/task-docker.md) · [Версия для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
 
 ## Доказательства инженерных результатов
 
