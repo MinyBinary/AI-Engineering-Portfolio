@@ -24,7 +24,7 @@
 
 Перед внедрением проверяется не только предметный результат, но и воспроизводимость baseline. В одном sanitized примере corrective validation обнаружила дефекты replay, изменила объяснение результата и оставила кандидата за frozen decision gate.
 
-[Sanitized research protocol](../research/experiment-protocol.md)
+[Sanitized research protocol](experiment-protocol.md)
 
 ## Адаптивные механизмы и надежность
 
