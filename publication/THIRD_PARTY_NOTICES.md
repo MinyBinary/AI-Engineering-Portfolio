@@ -26,3 +26,7 @@
 ## Task Docker fonts
 
 Офлайн-шрифты Oswald, IBM Plex Sans, Caveat, Manrope и Lora распространяются по SIL OFL. osifont используется с GPL 3 font exception, Liberation Mono — с уведомлением официального релиза. Тексты лицензий включены в `licenses/fonts/` внутри Windows ZIP; шрифты не изменялись и не загружаются из CDN.
+
+## Снимки продуктовых лендингов
+
+Первые экраны [«Цифровой Опоры»](https://digitalpole.ru/) и [Smart Gym Platform](https://sgplatform.ru/) сняты 24 декабря 2026 года для демонстрации авторской работы над текстами и вёрсткой. Снимки сохранены без редактирования (verbatim extract). Права на фотографии, логотипы и товарные знаки принадлежат их правообладателям.

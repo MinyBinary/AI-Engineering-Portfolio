@@ -1,5 +1,7 @@
 AGENTS.md
 README.md
+digitalpole/README.md
+digitalpole/landing.jpg
 kidspeech/README.md
 kidspeech/asr-metrics.md
 kidspeech/benchmark/README.md
@@ -18,6 +20,8 @@ publication/product-research-update-2026-12-16.md
 publication/publication-gate.md
 quik-robot/README.md
 quik-robot/experiment-protocol.md
+sgplatform/README.md
+sgplatform/landing.jpg
 task-docker/README.md
 task-docker/drag-and-drop.png
 task-docker/releases.md

@@ -26,6 +26,16 @@
 
 [Доска, роли и работа с API](task-docker/) · [Скачать ознакомительную версию для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
 
+## Продуктовые лендинги
+
+Я продумал структуру обоих сайтов, написал все тексты и сверстал страницы. На каждый лендинг ушло около суток.
+
+| [Цифровая Опора](digitalpole/) | [Smart Gym Platform](sgplatform/) |
+| --- | --- |
+| [![Цифровая Опора](digitalpole/landing.jpg)](https://digitalpole.ru/) | [![Smart Gym Platform](sgplatform/landing.jpg)](https://sgplatform.ru/) |
+| Как по истории осмотров оценить остаточный ресурс опоры ЛЭП. | Как тренажёр меняет нагрузку по мере утомления спортсмена. |
+| [Сайт](https://digitalpole.ru/) · [Статья об опорах](https://digitalpole.ru/article.html) | [Сайт](https://sgplatform.ru/) · [Варианты поставки](https://sgplatform.ru/#products) |
+
 ## In English
 
 Try [KidSpeech Studio](https://kidspeech.ru/) to compare two Russian speech recognition models on the same recording. The [QUIK Robot](quik-robot/) case covers event replay and recovery after a restart. [Task Docker](task-docker/) demonstrates a role-based task board with a Windows desktop client.
