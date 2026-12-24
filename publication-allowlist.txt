@@ -12,6 +12,7 @@ kidspeech/lab02-corrective.md
 kidspeech/quality-gates.md
 kidspeech/screenshots/comparison.png
 kidspeech/screenshots/desktop.png
+kidspeech/screenshots/mobile-input.png
 kidspeech/screenshots/mobile.png
 publication-allowlist.txt
 publication/README.md

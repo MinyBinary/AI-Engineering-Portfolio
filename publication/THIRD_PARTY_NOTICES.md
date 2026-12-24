@@ -11,11 +11,14 @@
 
 ## Снимки KidSpeech Studio
 
-В [кейсе KidSpeech Studio](../kidspeech/) используются три снимка опубликованной версии `d2f5e7bbfce0e6d061546e68f2ed374af50fe6ef`. Источник — материалы приёмки от 22 декабря 2026 года, ревизия `d387c55028d90279a12b2e8b3ee239de8034570b`. Все три PNG сохранены без изменений (verbatim extract).
+В [кейсе KidSpeech Studio](../kidspeech/) используются четыре снимка опубликованной версии `4388efcddf02f091d4d2665643de9fce9488e397`. Источник — материалы приёмки от 24 декабря 2026 года, ревизия `b5ec45c5bde9981c041be2f90406df9ccef9a8b0`. PNG сохранены без редактирования (verbatim extract).
 
-- [Основной экран](../kidspeech/screenshots/desktop.png)
-- [Сравнение моделей](../kidspeech/screenshots/comparison.png)
-- [Сравнение на телефоне](../kidspeech/screenshots/mobile.png)
+- [Основной экран с исходным эталоном](../kidspeech/screenshots/desktop.png)
+- [Выбор моделей на телефоне](../kidspeech/screenshots/mobile-input.png)
+- [Сравнение после правки эталона](../kidspeech/screenshots/comparison.png)
+- [То же сравнение на телефоне](../kidspeech/screenshots/mobile.png)
+
+В двух снимках полноэкранного сравнения к эталонной фразе добавлено тестовое слово «изменение». В исходной записи оно отсутствует.
 
 На экранах показаны русский текст демонстрационного примера из [Google FLEURS](https://huggingface.co/datasets/google/fleurs) и результаты распознавания. Лицензия на данные — [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Запись и набор данных не распространяются с портфолио.
 
