@@ -1,4 +1,4 @@
-# Артур Казарин · AI Engineering Portfolio
+# somekazarin · AI Engineering Portfolio
 
 [**Открыть KidSpeech Studio**](https://kidspeech.ru/) · [QUIK Robot](quik-robot/) · [Task Docker](task-docker/)
 
