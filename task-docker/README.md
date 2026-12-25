@@ -1,5 +1,7 @@
 # Task Docker — от постановки задачи до архива
 
+**[Открыть демодоску](https://taskdocker.ru/) — регистрация не нужна, каждому посетителю доступна отдельная доска на 48 часов.**
+
 На общей доске команда видит, кто отвечает за задачу, когда истекает срок и что ждёт проверки. У каждой карточки есть описание, исполнитель, наблюдатели и обсуждение.
 
 ## Как это работает
@@ -21,6 +23,8 @@
 ## Попробовать на Windows
 
 [Task Docker Evaluation 1.1.0 на GitHub](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
+
+Windows-версия собрана с помощью Nuitka в режиме standalone, использует pywebview и WebView2 и запускается без установленного Python.
 
 Требуются Windows x64 и WebView2 Runtime. Распакуйте ZIP целиком, запустите `TaskDocker-Evaluation.exe` и войдите по данным из `README.txt`. Цифровой подписи у EXE нет.
 

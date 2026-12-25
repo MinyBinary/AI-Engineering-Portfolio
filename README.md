@@ -22,11 +22,11 @@
 
 [Архитектура и восстановление состояния](quik-robot/) · [Как проверяются гипотезы](quik-robot/experiment-protocol.md)
 
-## Task Docker · трекер задач для Windows
+## Task Docker · доска задач для команды
 
-Карточка проходит путь от постановки задачи до архива. При переносе между колонками сервер проверяет права пользователя. Если соединение прервётся, приложение запросит фактический статус задачи.
+В демоверсии можно переключаться между участником и администратором. У каждого посетителя своя доска на 48 часов.
 
-[Доска, роли и работа с API](task-docker/) · [Скачать ознакомительную версию для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
+[Открыть демодоску](https://taskdocker.ru/) · [О проекте](task-docker/) · [Версия для Windows](https://github.com/MinyBinary/AI-Engineering-Portfolio/releases/tag/taskdocker-evaluation-1.1.0)
 
 ## Продуктовые лендинги
 
@@ -40,6 +40,6 @@
 
 ## In English
 
-Try [KidSpeech Studio](https://kidspeech.ru/) to compare two Russian speech recognition models on the same recording. The [QUIK Robot](quik-robot/) case covers event replay and recovery after a restart. [Task Docker](task-docker/) demonstrates a role-based task board with a Windows desktop client.
+Try [KidSpeech Studio](https://kidspeech.ru/) to compare two Russian speech recognition models on the same recording. The [QUIK Robot](quik-robot/) case covers event replay and recovery after a restart. The [Task Docker demo](https://taskdocker.ru/) provides a personal team board for 48 hours with participant and admin roles; a Windows desktop client is also available.
 
 [Правила публикации и роли](publication/) · [Источники и лицензии](publication/THIRD_PARTY_NOTICES.md)
